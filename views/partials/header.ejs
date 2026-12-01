@@ -1,15 +1,14 @@
-<!-- Header to be used across views -->
+<!-- views/partials/header.ejs -->
+<!-- Shared top navigation bar with conditional authentication links -->
+<!-- Third-Party CSS Citation: Bootstrap v5 & Bootstrap Icons (https://getbootstrap.com/) installed locally via npm -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> | IronIndex Directory</title>
-  <!-- Local Bootstrap CSS -->
   <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
-  <!-- Local Bootstrap Icons -->
   <link rel="stylesheet" href="/bootstrap-icons/bootstrap-icons.min.css">
-  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body class="d-flex flex-column min-vh-100 bg-light">
@@ -30,11 +29,28 @@
           <li class="nav-item">
             <a class="nav-link" href="/exercises">Exercise Directory</a>
           </li>
-          <li class="nav-item">
-            <a class="btn btn-info btn-sm fw-semibold px-3 text-dark" href="/exercises/add">
-              <i class="bi bi-plus-lg me-1"></i>Add Entry
-            </a>
-          </li>
+
+          <% if (user) { %>
+            <li class="nav-item">
+              <a class="btn btn-info btn-sm fw-semibold px-3 text-dark" href="/exercises/add">
+                <i class="bi bi-plus-lg me-1"></i>Add Entry
+              </a>
+            </li>
+            <li class="nav-item">
+              <span class="nav-link text-light small">
+                <i class="bi bi-person-check-fill text-info me-1"></i><%= user.displayName %>
+              </span>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-outline-light btn-sm" href="/auth/logout">Logout</a>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <a class="btn btn-info btn-sm fw-semibold px-3 text-dark" href="/auth/login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+              </a>
+            </li>
+          <% } %>
         </ul>
       </div>
     </div>

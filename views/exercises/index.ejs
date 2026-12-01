@@ -1,4 +1,5 @@
-<!-- Page listing all MongoDB exercise documents with delete confirmation -->
+<!-- views/exercises/index.ejs -->
+<!-- Public directory page: view-only for guests, full CRUD controls for signed-in users -->
 <%- include('../partials/header') %>
 
 <div class="container py-5">
@@ -7,16 +8,23 @@
       <h2 class="fw-bold mb-1">Exercise Directory</h2>
       <p class="text-muted mb-0">Showing <strong><%= exercises.length %></strong> cataloged movements in the database</p>
     </div>
-    <a href="/exercises/add" class="btn btn-dark mt-3 mt-md-0">
-      <i class="bi bi-plus-lg text-info me-1"></i> Add New Exercise
-    </a>
+    <% if (user) { %>
+      <a href="/exercises/add" class="btn btn-dark mt-3 mt-md-0">
+        <i class="bi bi-plus-lg text-info me-1"></i> Add New Exercise
+      </a>
+    <% } else { %>
+      <a href="/auth/login" class="btn btn-outline-dark mt-3 mt-md-0">
+        <i class="bi bi-lock me-1"></i> Sign in to Add or Edit
+      </a>
+    <% } %>
   </div>
 
   <% if (exercises.length === 0) { %>
     <div class="alert alert-secondary text-center py-5">
       <h5 class="fw-bold">No exercises found in the directory.</h5>
-      <p class="mb-3">Get started by adding your first movement to the list.</p>
-      <a href="/exercises/add" class="btn btn-info fw-semibold">Add First Exercise</a>
+      <% if (user) { %>
+        <a href="/exercises/add" class="btn btn-info fw-semibold mt-2">Add First Exercise</a>
+      <% } %>
     </div>
   <% } else { %>
     <div class="card border-0 shadow-sm">
@@ -29,7 +37,9 @@
               <th>Equipment</th>
               <th>Sets &times; Reps</th>
               <th>Form Notes</th>
-              <th class="text-end">Actions</th>
+              <% if (user) { %>
+                <th class="text-end">Actions</th>
+              <% } %>
             </tr>
           </thead>
           <tbody>
@@ -40,17 +50,18 @@
                 <td class="text-muted"><%= item.equipment %></td>
                 <td><code><%= item.sets %> &times; <%= item.reps %></code></td>
                 <td class="small text-muted" style="max-width: 260px;"><%= item.notes || '—' %></td>
-                <td class="text-end text-nowrap">
-                  <a href="/exercises/edit/<%= item._id %>" class="btn btn-sm btn-outline-primary me-1">
-                    <i class="bi bi-pencil-square"></i> Edit
-                  </a>
-                  <!-- Confirmation prompt -->
-                  <a href="/exercises/delete/<%= item._id %>"
-                     class="btn btn-sm btn-outline-danger"
-                     onclick="return confirm('Are you sure you want to delete &quot;<%= item.name %>&quot; from the directory?');">
-                    <i class="bi bi-trash"></i> Delete
-                  </a>
-                </td>
+                <% if (user) { %>
+                  <td class="text-end text-nowrap">
+                    <a href="/exercises/edit/<%= item._id %>" class="btn btn-sm btn-outline-primary me-1">
+                      <i class="bi bi-pencil-square"></i> Edit
+                    </a>
+                    <a href="/exercises/delete/<%= item._id %>"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Are you sure you want to delete &quot;<%= item.name %>&quot; from the directory?');">
+                      <i class="bi bi-trash"></i> Delete
+                    </a>
+                  </td>
+                <% } %>
               </tr>
             <% }) %>
           </tbody>
